@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetOnWeb — Websites done for you</title>
+  <meta name="description" content="Fast, simple, stress-free websites for your business. One monthly price, everything handled.">
+  <link rel="preload" href="images/hero.webp" as="image" type="image/webp">
+  <style>
+    :root {
+      --navy-0: #030712;
+      --navy-1: #0a1628;
+      --navy-2: #111827;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --white: #ffffff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-500: #6b7280;
+      --gray-700: #374151;
+      --gray-900: #111827;
+      --red: #ef4444;
+      --gold: #fbbf24;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 12px 40px rgba(15, 23, 42, 0.12);
+      --container: min(1120px, calc(100% - 40px));
+      --header-h: 72px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--gray-700);
+      background: var(--white);
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; }
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      padding: 8px 14px;
+      background: var(--white);
+      color: var(--navy-0);
+      border-radius: var(--radius-sm);
+    }
+    .skip:focus { left: 8px; }
+
+    .container { width: var(--container); margin-inline: auto; }
+
+    /* --- Starfield (hero + CTA) --- */
+    .cosmic {
+      position: relative;
+      background: linear-gradient(165deg, #0b1220 0%, #0f172a 45%, #111c33 100%);
+      color: var(--white);
+      overflow: hidden;
+    }
+    .cosmic::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.35) 50%, transparent 51%),
+        radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,0.25) 50%, transparent 51%),
+        radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,0.2) 50%, transparent 51%),
+        radial-gradient(1px 1px at 88% 15%, rgba(255,255,255,0.3) 50%, transparent 51%),
+        radial-gradient(1px 1px at 50% 40%, rgba(255,255,255,0.15) 50%, transparent 51%),
+        radial-gradient(1px 1px at 20% 55%, rgba(255,255,255,0.2) 50%, transparent 51%),
+        radial-gradient(1px 1px at 92% 72%, rgba(255,255,255,0.18) 50%, transparent 51%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .cosmic::after {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto -10%;
+      height: 70%;
+      background: radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.22), transparent 55%);
+      pointer-events: none;
+    }
+    .cosmic > .container { position: relative; z-index: 1; }
+
+    /* --- Header --- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      background: rgba(11, 18, 32, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(7, 12, 24, 0.94);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .header-inner {
+      width: var(--container);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding-block: 12px;
+    }
+    .header-inner .brand { justify-self: start; }
+    .header-inner .nav-desktop { justify-self: center; }
+    .header-inner > .btn-primary { justify-self: end; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--white);
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-desktop a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+      transition: color 0.2s ease;
+    }
+    .nav-desktop a:hover { color: var(--white); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.4);
+    }
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      background: transparent;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .btn-ghost-dark {
+      border: 1px solid #e5e7eb;
+      color: var(--gray-900);
+      background: var(--white);
+    }
+    .btn-ghost-dark:hover {
+      border-color: var(--gray-500);
+      background: var(--gray-50);
+    }
+    .btn-block { width: 100%; }
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      color: var(--white);
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-toggle:hover { background: rgba(255, 255, 255, 0.08); }
+    .nav-toggle svg { width: 24px; height: 24px; }
+
+    @media (max-width: 900px) {
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+      }
+      .nav-desktop { display: none; }
+      .header-inner .btn-primary { display: none; }
+      .nav-toggle { display: inline-flex; }
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .mobile-drawer.is-open {
+      pointer-events: auto;
+      opacity: 1;
+    }
+    .mobile-drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.55);
+    }
+    .mobile-drawer-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(300px, 88vw);
+      height: 100%;
+      background: var(--navy-1);
+      padding: 24px;
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mobile-drawer.is-open .mobile-drawer-panel { transform: translateX(0); }
+    .mobile-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 32px;
+    }
+    .mobile-nav a {
+      padding: 14px 12px;
+      border-radius: var(--radius-sm);
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+    }
+    .mobile-nav a:hover { background: rgba(255, 255, 255, 0.06); }
+    .mobile-nav .btn-primary {
+      margin-top: 16px;
+      display: flex;
+    }
+
+    /* --- Hero --- */
+    .hero {
+      padding: 48px 0 88px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .hero-actions { justify-content: center; flex-wrap: wrap; }
+      .hero-proof { justify-content: center; }
+      .hero-visual { max-width: 420px; margin-inline: auto; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue-soft);
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 34rem;
+    }
+    @media (max-width: 900px) {
+      .hero-lead { margin-inline: auto; }
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+    }
+    .stars { display: flex; gap: 2px; }
+    .stars span {
+      color: var(--gold);
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .hero-visual { position: relative; }
+    .hero-photo-wrap {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    .float-card {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-md);
+      font-size: 0.8rem;
+      color: var(--gray-900);
+      max-width: 200px;
+      animation: floaty 5s ease-in-out infinite;
+    }
+    .float-card strong { display: block; font-size: 0.85rem; margin-bottom: 2px; }
+    .float-card small { color: var(--gray-500); font-size: 0.75rem; }
+    .float-card--notify {
+      top: 12%;
+      left: -4%;
+      animation-delay: 0.5s;
+    }
+    .float-card--pm {
+      bottom: 10%;
+      right: -2%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 220px;
+      animation-delay: 1s;
+    }
+    .pm-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @media (max-width: 900px) {
+      .float-card--notify { left: 4%; top: 8%; }
+      .float-card--pm { right: 4%; bottom: 8%; }
+    }
+
+    /* --- Sections --- */
+    .section { padding: 88px 0; }
+    .section--muted { background: var(--gray-50); }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--gray-900);
+    }
+    .section-head p { margin: 0; color: var(--gray-500); font-size: 1.05rem; }
+
+    .grid-services {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px 24px;
+    }
+    @media (max-width: 1000px) { .grid-services { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .grid-services { grid-template-columns: 1fr; } }
+
+    .service-card {
+      text-align: center;
+      padding: 8px 12px;
+    }
+    .service-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+    }
+    .service-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--gray-900);
+    }
+    .service-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--gray-500);
+    }
+
+    .grid-testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    @media (max-width: 900px) { .grid-testimonials { grid-template-columns: 1fr; } }
+
+    .t-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1px solid var(--gray-100);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .t-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .t-card blockquote {
+      margin: 0 0 18px;
+      font-style: italic;
+      color: var(--gray-700);
+      font-size: 0.95rem;
+    }
+    .t-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .t-meta img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .t-meta .who { flex: 1; min-width: 0; }
+    .t-meta .who strong { display: block; font-size: 0.9rem; color: var(--gray-900); }
+    .t-meta .who span { font-size: 0.8rem; color: var(--gray-500); }
+    .t-meta .stars { flex-shrink: 0; }
+
+    .compare-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 800px) { .compare-wrap { grid-template-columns: 1fr; } }
+
+    .compare-card {
+      border-radius: var(--radius-xl);
+      padding: 28px 26px;
+      position: relative;
+    }
+    .compare-card--them {
+      background: var(--gray-100);
+      border: 1px solid #e5e7eb;
+    }
+    .compare-card--us {
+      background: linear-gradient(160deg, var(--blue) 0%, #1d4ed8 100%);
+      color: var(--white);
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.35);
+    }
+    .compare-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .compare-card .price {
+      margin: 0 0 22px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .compare-card--them .price { color: var(--gray-900); }
+    .badge-popular {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .compare-list { list-style: none; margin: 0; padding: 0; }
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .compare-list li:last-child { margin-bottom: 0; }
+    .icon-x { color: var(--red); flex-shrink: 0; margin-top: 2px; }
+    .icon-ok { color: rgba(255, 255, 255, 0.95); flex-shrink: 0; margin-top: 2px; }
+    .compare-card--them .compare-list li { color: var(--gray-700); }
+
+    .pricing-card {
+      max-width: 520px;
+      margin: 0 auto;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--gray-100);
+      box-shadow: var(--shadow-md);
+      background: var(--white);
+    }
+    .pricing-banner {
+      background: linear-gradient(90deg, var(--blue), #3b82f6);
+      color: var(--white);
+      text-align: center;
+      padding: 14px 16px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .pricing-body { padding: 28px 26px 26px; }
+    .pricing-body .price-row {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .pricing-body .price-row .big {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      letter-spacing: -0.03em;
+    }
+    .pricing-body .price-row .sub {
+      display: block;
+      margin-top: 4px;
+      color: var(--gray-500);
+      font-size: 0.95rem;
+    }
+    .feature-list { list-style: none; margin: 0 0 24px; padding: 0; }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: 0.95rem;
+      color: var(--gray-700);
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .check-circle {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+    .check-circle svg { width: 12px; height: 12px; }
+    .pricing-footnote {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      margin-top: 12px;
+    }
+
+    .process-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .process-row { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .process-row { grid-template-columns: 1fr; } }
+
+    .step {
+      text-align: center;
+      padding: 12px 8px;
+    }
+    .step-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+    }
+    .step-icon svg { width: 26px; height: 26px; }
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--gray-900);
+    }
+    .step p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--gray-500);
+    }
+
+    .accordion { max-width: 720px; margin: 0 auto; }
+    .acc-item {
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--white);
+      transition: border-color 0.2s ease;
+    }
+    .acc-item:hover { border-color: #e5e7eb; }
+    .acc-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--gray-900);
+      background: var(--white);
+    }
+    .acc-trigger:hover { background: var(--gray-50); }
+    .acc-trigger .chev {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      color: var(--gray-500);
+      transition: transform 0.25s ease;
+    }
+    .acc-item.is-open .acc-trigger .chev { transform: rotate(180deg); }
+    .acc-panel {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--gray-500);
+      font-size: 0.95rem;
+    }
+    .acc-item.is-open .acc-panel { display: block; }
+    .acc-item.is-open .acc-trigger { background: var(--gray-50); }
+
+    .cta-final {
+      text-align: center;
+      padding: 88px 0;
+    }
+    .cta-final h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .cta-final p {
+      margin: 0 0 28px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 1.05rem;
+    }
+    .cta-final .hero-actions { justify-content: center; }
+
+    .site-footer {
+      background: var(--navy-0);
+      color: rgba(255, 255, 255, 0.65);
+      padding: 28px 0 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .footer-inner {
+      width: var(--container);
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-inner .brand { color: var(--white); }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.88rem;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .social {
+      display: flex;
+      gap: 12px;
+    }
+    .social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      transition: background 0.2s ease;
+    }
+    .social a:hover { background: rgba(255, 255, 255, 0.12); }
+    .social svg { width: 18px; height: 18px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="GetOnWeb home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        GetOnWeb
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#why">Why choose us</a>
+        <a href="#pricing">Prices</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary" href="#pricing">Get a quote</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <div class="mobile-drawer-backdrop" id="drawerBackdrop" tabindex="-1"></div>
+    <div class="mobile-drawer-panel" id="mobileNav" role="dialog" aria-modal="true" aria-label="Menu">
+      <button type="button" class="nav-toggle" id="navClose" aria-label="Close menu" style="margin-left:auto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <nav class="mobile-nav" aria-label="Mobile">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#why">Why choose us</a>
+        <a href="#pricing">Prices</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-block" href="#pricing">Get a quote</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="cosmic hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="pill">We build websites for freelancers</p>
+          <h1 id="hero-title">Websites done for you — fast, simple, stress-free.</h1>
+          <p class="hero-lead">You run your business; we design, build, launch, and keep everything running. No jargon, no surprises — just a site you are proud to share.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pricing">Get started</a>
+            <a class="btn btn-ghost" href="#portfolio">View our work</a>
+          </div>
+          <div class="hero-proof">
+            <div class="stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <span>Rated 5/5 — <strong style="color:#fff;font-weight:700">100+ customers</strong></span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo-wrap">
+            <img src="images/hero.webp" width="720" height="880" alt="Professional holding a laptop and giving a thumbs up" fetchpriority="high" decoding="async">
+          </div>
+          <div class="float-card float-card--notify">
+            <strong>Adam just got a website</strong>
+            <small>Live in under two weeks</small>
+          </div>
+          <div class="float-card float-card--pm">
+            <span class="pm-avatar" aria-hidden="true">PM</span>
+            <div>
+              <strong>Your project manager</strong>
+              <small>One point of contact, start to finish</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="services-title">Everything your business needs — all handled for you</h2>
+          <p>From first draft to ongoing updates, we cover the essentials so you can stay focused on clients and revenue.</p>
+        </div>
+        <div class="grid-services">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none"><rect x="10" y="14" width="52" height="36" rx="6" fill="#dbeafe"/><rect x="16" y="20" width="40" height="24" rx="3" fill="#2563eb"/><path d="M24 44h24v8H24z" fill="#93c5fd"/></svg>
+            </div>
+            <h3>Web design &amp; build</h3>
+            <p>Modern layouts, clear structure, and a polished look that matches your brand.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none"><path d="M20 48l8-16 10 10 14-24" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="18" r="6" fill="#fbbf24"/></svg>
+            </div>
+            <h3>Performance &amp; speed</h3>
+            <p>Lean pages, optimised assets, and fast loads that help visitors stay and convert.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none"><circle cx="36" cy="28" r="14" fill="#e0e7ff"/><path d="M22 52h28" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/><path d="M28 44h16" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/></svg>
+            </div>
+            <h3>SEO-ready structure</h3>
+            <p>Clean markup, sensible headings, and metadata so search engines understand your offer.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none"><rect x="14" y="18" width="44" height="32" rx="4" fill="#cffafe"/><path d="M22 30h28M22 38h18" stroke="#0891b2" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Hosting &amp; SSL</h3>
+            <p>Reliable hosting with HTTPS enabled — security and trust built in from day one.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none"><rect x="16" y="20" width="40" height="34" rx="4" fill="#fef3c7"/><path d="M24 32h24M24 40h16" stroke="#d97706" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Content support</h3>
+            <p>Help shaping copy and imagery so your message is clear and persuasive.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none"><rect x="22" y="12" width="28" height="48" rx="6" fill="#ede9fe"/><rect x="28" y="20" width="16" height="22" rx="2" fill="#7c3aed"/></svg>
+            </div>
+            <h3>Mobile-first layouts</h3>
+            <p>Looks sharp on phones and desktops — tap targets, spacing, and readability sorted.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none"><path d="M20 50V26l16-8 16 8v24" stroke="#059669" stroke-width="3" stroke-linejoin="round" fill="#d1fae5"/></svg>
+            </div>
+            <h3>Ongoing maintenance</h3>
+            <p>Updates, backups, and fixes handled for you — no chasing freelancers.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none"><circle cx="36" cy="36" r="18" fill="#fee2e2"/><path d="M36 28v12M36 46h.01" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Human support</h3>
+            <p>Real people when you need help — not a ticket black hole.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="portfolio-title">Real results from real businesses</h2>
+          <p>Teams and independents who wanted a site that works as hard as they do.</p>
+        </div>
+        <div class="grid-testimonials">
+          <figure class="t-card">
+            <blockquote>“We went live in twelve days. Enquiries doubled the first month — wish we had done this sooner.”</blockquote>
+            <div class="t-meta">
+              <img src="images/avatar-sarah.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+              <div class="who"><strong>Sarah Jenkins</strong><span>Studio owner, Leeds</span></div>
+              <div class="stars" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+          </figure>
+          <figure class="t-card">
+            <blockquote>“Clear process, zero fluff. The site reflects our brand and loads instantly on mobile.”</blockquote>
+            <div class="t-meta">
+              <img src="images/avatar-marcus.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+              <div class="who"><strong>Marcus Reid</strong><span>Consultant, Bristol</span></div>
+              <div class="stars" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+          </figure>
+          <figure class="t-card">
+            <blockquote>“Finally a partner who answers emails. Changes ship fast and nothing breaks.”</blockquote>
+            <div class="t-meta">
+              <img src="images/avatar-amy.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+              <div class="who"><strong>Amy Liu</strong><span>Café founder, Manchester</span></div>
+              <div class="stars" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+          </figure>
+          <figure class="t-card">
+            <blockquote>“Pricing was predictable and the outcome looked far more expensive than it was.”</blockquote>
+            <div class="t-meta">
+              <img src="images/avatar-kate.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+              <div class="who"><strong>Kate Morrison</strong><span>HR agency, Glasgow</span></div>
+              <div class="stars" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+          </figure>
+          <figure class="t-card">
+            <blockquote>“SEO basics were done properly. We rank for the services we actually sell.”</blockquote>
+            <div class="t-meta">
+              <img src="images/avatar-dan.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+              <div class="who"><strong>Dan Porter</strong><span>Trades business, Birmingham</span></div>
+              <div class="stars" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+          </figure>
+          <figure class="t-card">
+            <blockquote>“Onboarding was simple. They translated our messy notes into a clean, confident site.”</blockquote>
+            <div class="t-meta">
+              <img src="images/avatar-emma.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+              <div class="who"><strong>Emma Walsh</strong><span>Coach, London</span></div>
+              <div class="stars" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="why-title">What you’d normally pay vs. what you pay with us</h2>
+          <p>Same outcome, without the huge upfront invoice or the “we’ll get back to you” maintenance gap.</p>
+        </div>
+        <div class="compare-wrap">
+          <div class="compare-card compare-card--them">
+            <h3>Traditional agency</h3>
+            <p class="price">£1,500 – £5,000+</p>
+            <ul class="compare-list">
+              <li><svg class="icon-x" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg> Large upfront cost before you see results</li>
+              <li><svg class="icon-x" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg> Change requests often billed separately</li>
+              <li><svg class="icon-x" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg> Maintenance and hosting left to you</li>
+              <li><svg class="icon-x" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg> Slower turnaround during busy periods</li>
+            </ul>
+          </div>
+          <div class="compare-card compare-card--us">
+            <span class="badge-popular">Popular choice</span>
+            <h3>Us (monthly)</h3>
+            <p class="price">£34.99 / month</p>
+            <ul class="compare-list">
+              <li><svg class="icon-ok" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Predictable monthly billing</li>
+              <li><svg class="icon-ok" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Edits and improvements included in your plan</li>
+              <li><svg class="icon-ok" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Hosting, SSL, and care handled for you</li>
+              <li><svg class="icon-ok" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Dedicated contact — we know your project</li>
+            </ul>
+            <a class="btn btn-ghost" href="#pricing" style="margin-top:20px;width:100%;justify-content:center;border-color:rgba(255,255,255,0.45)">Get started</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="pricing-title">One simple price. Everything included.</h2>
+          <p>No tiers to decode — one package built around what small businesses actually need.</p>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-banner">Choose this if… you want growth</div>
+          <div class="pricing-body">
+            <div class="price-row">
+              <span class="big">£34.99</span><span class="sub">per month · £100 setup fee</span>
+            </div>
+            <ul class="feature-list">
+              <li><span class="check-circle"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2"/></svg></span> Custom design aligned to your brand</li>
+              <li><span class="check-circle"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2"/></svg></span> Up to 5 core pages (expandable on request)</li>
+              <li><span class="check-circle"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2"/></svg></span> Mobile-first, accessible layout patterns</li>
+              <li><span class="check-circle"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2"/></svg></span> Contact forms and basic analytics setup</li>
+              <li><span class="check-circle"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2"/></svg></span> Hosting, SSL certificate, and backups</li>
+              <li><span class="check-circle"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2"/></svg></span> Performance tuning for fast load times</li>
+              <li><span class="check-circle"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2"/></svg></span> SEO-ready structure and metadata</li>
+              <li><span class="check-circle"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2"/></svg></span> Monthly content or layout tweaks included</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#top">Get started with GetOnWeb</a>
+            <p class="pricing-footnote">Monthly subscription. Setup fee covers discovery, design, and launch. Cancel any time subject to agreement terms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="process-title">Your site will be live in about two weeks</h2>
+          <p>A straightforward path from kickoff to launch — we keep you in the loop at every step.</p>
+        </div>
+        <div class="process-row">
+          <div class="step">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            </div>
+            <h3>1. Tell us about your business</h3>
+            <p>Short call or form — goals, audience, and examples you like.</p>
+          </div>
+          <div class="step">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-6-6a2 2 0 00-3 3l6 6"/></svg>
+            </div>
+            <h3>2. Design &amp; structure</h3>
+            <p>We propose layout, copy structure, and visuals for your approval.</p>
+          </div>
+          <div class="step">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            </div>
+            <h3>3. Build &amp; refine</h3>
+            <p>Development, content integration, and your feedback round.</p>
+          </div>
+          <div class="step">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/><circle cx="12" cy="12" r="10" opacity=".25"/></svg>
+            </div>
+            <h3>4. Launch &amp; handover</h3>
+            <p>Go live with SSL, checks complete — then we stay on for care and updates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-title">Everything you need to know</h2>
+          <p>Quick answers — tap a question to read more.</p>
+        </div>
+        <div class="accordion" id="faqAccordion">
+          <div class="acc-item is-open">
+            <button type="button" class="acc-trigger" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+              Do I own my website and content?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="acc-panel" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              Yes — your words, images, and brand assets are yours. We provide the build and hosting service; you remain the owner of your content and can export or migrate with notice per your agreement.
+            </div>
+          </div>
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+              How long does launch take?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="acc-panel" id="faq-a2" role="region" aria-labelledby="faq-q2">
+              Most projects go live in about two weeks once we have your content and feedback. Larger sites or bespoke features can take longer — we will confirm a timeline before you pay the setup fee.
+            </div>
+          </div>
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+              Can I request changes after launch?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="acc-panel" id="faq-a3" role="region" aria-labelledby="faq-q3">
+              Absolutely. Your plan includes a monthly allowance for tweaks — copy updates, new images, section adjustments, and minor layout refinements. Bigger new features are quoted separately so you always know the cost.
+            </div>
+          </div>
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+              What if I already have a domain?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="acc-panel" id="faq-a4" role="region" aria-labelledby="faq-q4">
+              We connect your existing domain to our hosting or work with your DNS provider. If you need a new domain, we can register one on your behalf or guide you through purchase.
+            </div>
+          </div>
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+              Is there a minimum contract?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="acc-panel" id="faq-a5" role="region" aria-labelledby="faq-q5">
+              We keep terms simple and transparent. You will see minimum term and notice details in your proposal — no hidden auto-renew tricks. Ask us anything before you sign.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cosmic cta-final" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">Ready to get your business online?</h2>
+        <p>Book a no-obligation call or start with the plan — we will confirm scope before anything is billed.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">Get started</a>
+          <a class="btn btn-ghost" href="#portfolio">Our work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">G</span> GetOnWeb</a>
+      <div class="footer-links">
+        <span>© <span id="y"></span> GetOnWeb</span>
+        <a href="#top">Back to top</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="social" aria-label="Social">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.5 9.95v-7.05H7.9V12h2.6V9.8c0-2.55 1.54-3.95 3.84-3.95 1.1 0 2.25.2 2.25.2v2.48h-1.27c-1.25 0-1.64.78-1.64 1.57V12h2.8l-.45 2.9h-2.35v7.05A10 10 0 0022 12z"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 3h3.2l-7 8.1L23 21h-6.3l-4.9-6.4L6.8 21H3.5l7.5-8.6L3 3h6.5l4.4 5.8L18.9 3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zm0 2a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2H7zm5 3.5A4.5 4.5 0 1111.5 13 4.5 4.5 0 0112 8.5zm5.25-2.25a1 1 0 11-1 1 1 1 0 011-1z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      function onScroll() {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      var drawer = document.getElementById('mobileDrawer');
+      var toggle = document.getElementById('navToggle');
+      var closeBtn = document.getElementById('navClose');
+      var backdrop = document.getElementById('drawerBackdrop');
+
+      function openDrawer() {
+        if (!drawer) return;
+        drawer.hidden = false;
+        requestAnimationFrame(function () { drawer.classList.add('is-open'); });
+        toggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        setTimeout(function () { drawer.hidden = true; }, 280);
+      }
+
+      if (toggle) toggle.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+      if (drawer) {
+        drawer.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', closeDrawer);
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) closeDrawer();
+      });
+
+      var acc = document.getElementById('faqAccordion');
+      if (acc) {
+        acc.querySelectorAll('.acc-trigger').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = btn.closest('.acc-item');
+            var wasOpen = item.classList.contains('is-open');
+            acc.querySelectorAll('.acc-item').forEach(function (other) {
+              var oBtn = other.querySelector('.acc-trigger');
+              other.classList.remove('is-open');
+              if (oBtn) oBtn.setAttribute('aria-expanded', 'false');
+            });
+            if (!wasOpen) {
+              item.classList.add('is-open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+      }
+
+      var y = document.getElementById('y');
+      if (y) y.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
